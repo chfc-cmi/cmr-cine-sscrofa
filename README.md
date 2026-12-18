@@ -2,13 +2,12 @@
 
 This is a data set with end-systolic and end-diastolic CMR CINE images of 11 individual pigs at 4 time points. Some of them received a treatment (induced myocardial infarction), others did not (control). See [`data/metadata/measurements.tsv`](./data/metadata/measurements.tsv).
 
-This is a [DataLad](https://handbook.datalad.org/en/latest/) repository. You can clone the repository with plain `git`, but we recommend using `datalad`. After cloning all data files are just symlinks. In order to get the actual data, download the archive at zenodo: https://doi.org/10.5281/zenodo.7684034, unpack it and add it as a sibling. Then use `datalad get` to get the actual content of the files.
+This is a [DataLad](https://handbook.datalad.org/en/latest/) repository. You can clone the repository with plain `git`, but we recommend using `datalad`. After cloning all data files are just symlinks. In order to get the actual data, download the archive of the latest version at zenodo: https://doi.org/10.5281/zenodo.7684033, unpack it and add it as a sibling. Then use `datalad get` to get the actual content of the files.
 
-These commands can be used, to clone the latest version from GitHub and add the data from zenodo:
+These commands can be used, to clone the latest version from GitHub and add the data from zenodo (download `cmr-cine-sscrofa.zip` to `/tmp` first):
 ```bash
 git clone https://github.com/chfc-cmi/cmr-cine-sscrofa
 cd /tmp
-wget https://zenodo.org/record/7684034/files/cmr-cine-sscrofa.zip
 unzip cmr-cine-sscrofa.zip
 cd -
 cd cmr-cine-sscrofa
@@ -40,6 +39,11 @@ Then these tsv files are converted to png (filling implicitly missing slices but
 ## Usage
 
 This data is used in the [cmr-seg-tl-sscrofa](https://github.com/chfc-cmi/cmr-seg-tl-sscrofa) project to train a deep learning segmentation model.
+
+## Changes
+
+- **1.1**: Correct the end-diastolic phase of scan `A15`. The DICOM files, contour files and metadata contained phase 27, while the png images and masks contained phase 28. Now all of them contain phase 28, which is the one labelled by both observers. The png files are unchanged.
+- **1.0**: Initial release
 
 ## Citation
 
