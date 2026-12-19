@@ -2,18 +2,22 @@
 
 This is a data set with end-systolic and end-diastolic CMR CINE images of 11 individual pigs at 4 time points. Some of them received a treatment (induced myocardial infarction), others did not (control). See [`data/metadata/measurements.tsv`](./data/metadata/measurements.tsv).
 
-This is a [DataLad](https://handbook.datalad.org/en/latest/) repository. You can clone the repository with plain `git`, but we recommend using `datalad`. After cloning all data files are just symlinks. In order to get the actual data, download the archive of the latest version at zenodo: https://doi.org/10.5281/zenodo.7684033, unpack it and add it as a sibling. Then use `datalad get` to get the actual content of the files.
+This is a [DataLad](https://handbook.datalad.org/en/latest/) repository. You can clone the repository with plain `git`, but we recommend using `datalad`. After cloning, all data files are just symlinks. Use `datalad get` to get the actual content of the files. It is downloaded from the archive at Zenodo: https://doi.org/10.5281/zenodo.7684033
 
-These commands can be used, to clone the latest version from GitHub and add the data from zenodo (download `cmr-cine-sscrofa.zip` to `/tmp` first):
 ```bash
 git clone https://github.com/chfc-cmi/cmr-cine-sscrofa
-cd /tmp
-unzip cmr-cine-sscrofa.zip
-cd -
 cd cmr-cine-sscrofa
-datalad siblings add -s data --url /tmp/cmr-cine-sscrofa
 datalad get data
 ```
+
+The first `datalad get` always downloads the whole archive (1.8 GB), even for a single file. The archive is kept in the repository. To free the space after getting the files, run:
+
+```bash
+git annex drop --key MD5E-s1830162454--ff56299e93b1dc0fd174d8d06ae22161.zip
+datalad clean
+```
+
+Without DataLad, download `cmr-cine-sscrofa.zip` from [Zenodo](https://doi.org/10.5281/zenodo.7684033) and unpack it. The files are in `data/`.
 
 ## Data
 
