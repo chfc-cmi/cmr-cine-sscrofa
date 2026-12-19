@@ -1,1 +1,2 @@
 5967791b-9d06-4cf4-8264-5cd3a2a632c0 embedcreds=no encryption=none name=gitlab-lfs type=git-lfs url=git@git.physik.uni-wuerzburg.de:iimog/cmr-cine-sscrofa.git timestamp=1797635754s
+db8efedb-bcbf-4672-a141-b02b5c61fdd9 archive-id=02ffb202-1110-488a-b7ae-a77aecd0182f autoenable=true encryption=none externaltype=ora name=ria-storage type=external url=ria+ssh://term2:/storage/biomeds/data/riastore timestamp=1797672248s
