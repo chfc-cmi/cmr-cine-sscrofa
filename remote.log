@@ -1,1 +1,2 @@
 5967791b-9d06-4cf4-8264-5cd3a2a632c0 embedcreds=no encryption=none name=gitlab-lfs type=git-lfs url=git@git.physik.uni-wuerzburg.de:iimog/cmr-cine-sscrofa.git timestamp=1797635754s
+c04eb54b-4b4e-5755-8436-866b043170fa autoenable=true encryption=none externaltype=datalad-archives name=datalad-archives type=external timestamp=1797675028s
